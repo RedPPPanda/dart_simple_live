@@ -39,7 +39,7 @@ jobs:
       - name: Build APK
         working-directory: simple_live_app
         run: |
-          sed -i 's/auto_orientation_v2: \^2.3.6/auto_orientation_v2: 2.3.6/' pubspec.yaml
+          sed -i -E 's/^([[:space:]]*(dynamic_color|auto_orientation_v2|package_info_plus|device_info_plus|url_launcher|share_plus|path_provider|permission_handler|image_gallery_saver_plus|screen_brightness|wakelock_plus|file_picker|floating|flutter_inappwebview|connectivity_plus|qr_code_scanner_plus|volume_controller|network_info_plus):[[:space:]]*)\^/\1/' pubspec.yaml
           sed -i 's/-Xmx8G -XX:MaxMetaspaceSize=4G/-Xmx4G -XX:MaxMetaspaceSize=1G/' android/gradle.properties
           flutter pub get
           flutter build apk --release --split-per-abi
