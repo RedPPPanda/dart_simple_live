@@ -39,6 +39,8 @@ jobs:
       - name: Build APK
         working-directory: simple_live_app
         run: |
+          sed -i 's/auto_orientation_v2: \^2.3.6/auto_orientation_v2: 2.3.6/' pubspec.yaml
+          sed -i 's/-Xmx8G -XX:MaxMetaspaceSize=4G/-Xmx4G -XX:MaxMetaspaceSize=1G/' android/gradle.properties
           flutter pub get
           flutter build apk --release --split-per-abi
 
